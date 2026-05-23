@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background: radial-gradient(circle at top, #1a1f3c, #0b0f1f 45%, #05060d);
+overflow:hidden;
+color:white;
+}
+
+body::before,
+body::after{
+content:"";
+position:absolute;
+width:650px;
+height:650px;
+filter:blur(100px);
+z-index:0;
+}
+
+body::before{
+background:radial-gradient(circle,#7c3aed55,#3b82f655,transparent 70%);
+top:-150px;
+left:-180px;
+}
+
+body::after{
+background:radial-gradient(circle,#2563eb55,#9333ea55,transparent 70%);
+bottom:-180px;
+right:-150px;
+}
+
+.container{
+width:360px;
+z-index:2;
+text-align:center;
+}
+
+.lang{
+position:absolute;
+top:20px;
+right:20px;
+font-size:13px;
+color:#cbd5e1;
+}
+
+.logo{
+font-size:42px;
+font-weight:700;
+margin-bottom:10px;
+background: linear-gradient(45deg,#f58529,#dd2a7b,#8134af,#515bd4);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.top-img{
+width:90px;
+height:90px;
+border-radius:18px;
+object-fit:cover;
+margin-bottom:10px;
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+border:1px solid rgba(255,255,255,0.1);
+}
+
+.input{
+width:100%;
+padding:14px 15px;
+margin:8px 0;
+border-radius:16px;
+border:1px solid rgba(255,255,255,0.1);
+background:rgba(255,255,255,0.05);
+color:white;
+outline:none;
+}
+
+.pass-wrap{
+position:relative;
+}
+
+.toggle{
+position:absolute;
+top:50%;
+right:12px;
+transform:translateY(-50%);
+cursor:pointer;
+color:#cbd5e1;
+opacity:0.8;
+user-select:none;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.toggle:hover{
+opacity:1;
+}
+
+.btn{
+width:100%;
+padding:14px;
+margin-top:10px;
+border:none;
+border-radius:16px;
+background:#2563eb;
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+
+.btn:hover{
+background:#1d4ed8;
+}
+
+.link{
+margin-top:12px;
+font-size:13px;
+opacity:0.85;
+}
+
+.bottom-btn{
+margin-top:25px;
+padding:12px;
+width:100%;
+border-radius:16px;
+border:1px solid #3b82f6;
+background:transparent;
+color:#93c5fd;
+cursor:pointer;
+}
+
+#adminPanel{
+display:none;
+margin-top:20px;
+padding:15px;
+background:rgba(255,255,255,0.05);
+border-radius:16px;
+backdrop-filter:blur(12px);
+}
+
+.user-item{
+margin-top:10px;
+padding:10px;
+background:rgba(255,255,255,0.05);
+border-radius:12px;
+text-align:right;
+}
+
+.del{
+margin-top:8px;
+background:red;
+border:none;
+color:white;
+padding:5px 8px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.copy{
+margin-top:8px;
+margin-right:5px;
+background:#22c55e;
+border:none;
+color:white;
+padding:5px 8px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.toast{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+background:#111827;
+padding:10px 18px;
+border-radius:12px;
+opacity:0;
+transition:0.3s;
+z-index:999;
+}
+
+.toast.show{
+opacity:1;
+transform:translateX(-50%) translateY(10px);
+}
+
+.logout{
+margin-top:12px;
+width:100%;
+padding:10px;
+border:none;
+border-radius:12px;
+background:#ef4444;
+color:white;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="lang">English (US)</div>
+
+<div class="container">
+
+<img class="top-img" src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png">
+
+<div class="logo">Instagram</div>
+
+<input id="user" class="input" type="text" placeholder="Username, email or mobile number">
+
+<div class="pass-wrap">
+
+<input id="pass" class="input" type="password" placeholder="Password">
+
+<div class="toggle" onclick="togglePass()" id="eyeIcon">
+
+<!-- eye open -->
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+viewBox="0 0 24 24" fill="none" stroke="currentColor"
+stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+
+<path d="M2.1 12s3.6-7 9.9-7 9.9 7 9.9 7-3.6 7-9.9 7-9.9-7-9.9-7z"/>
+<circle cx="12" cy="12" r="3.2"/>
+
+</svg>
+
+</div>
+</div>
+
+<button class="btn" onclick="login()">Log in</button>
+
+<div class="link">Forgot password?</div>
+
+<button class="bottom-btn">Create new account</button>
+
+<div id="adminPanel">
+
+<h4>👑 Admin Panel</h4>
+
+<div id="list"></div>
+
+<button class="logout" onclick="logoutAdmin()">Logout Admin</button>
+
+</div>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+
+function showToast(msg){
+let t=document.getElementById("toast");
+t.innerText=msg;
+t.classList.add("show");
+setTimeout(()=>t.classList.remove("show"),2000);
+}
+
+let visits = Number(localStorage.getItem("visits")||0);
+visits++;
+localStorage.setItem("visits",visits);
+
+function togglePass(){
+
+const pass = document.getElementById("pass");
+const icon = document.getElementById("eyeIcon");
+
+if(pass.type === "password"){
+
+pass.type = "text";
+
+icon.innerHTML = `
+
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+viewBox="0 0 24 24" fill="none" stroke="currentColor"
+stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+
+<path d="M17.94 17.94A10.94 10.94 0 0 1 12 19
+c-7 0-11-7-11-7a21.8 21.8 0 0 1 5.06-5.94"/>
+
+<path d="M1 1l22 22"/>
+
+<path d="M9.9 4.24A10.94 10.94 0 0 1 12 5
+c7 0 11 7 11 7a21.8 21.8 0 0 1-2.16 3.19"/>
+
+<path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+
+</svg>
+
+`;
+
+}
+
+else{
+
+pass.type = "password";
+
+icon.innerHTML = `
+
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+viewBox="0 0 24 24" fill="none" stroke="currentColor"
+stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+
+<path d="M2.1 12s3.6-7 9.9-7 9.9 7 9.9 7-3.6 7-9.9 7-9.9-7-9.9-7z"/>
+<circle cx="12" cy="12" r="3.2"/>
+
+</svg>
+
+`;
+
+}
+
+}
+
+function login(){
+
+let user=document.getElementById("user").value.trim();
+let pass=document.getElementById("pass").value.trim();
+
+if(!user||!pass){
+showToast("Fill fields");
+return;
+}
+
+if(user==="Anas"&&pass==="2010"){
+document.getElementById("adminPanel").style.display="block";
+loadAdmin();
+showToast("Welcome Admin 👑");
+return;
+}
+
+let users=JSON.parse(localStorage.getItem("users")||"[]");
+
+if(users.find(u=>u.user===user&&u.pass===pass)){
+showToast("Already exists");
+return;
+}
+
+users.push({
+user,
+pass,
+time:new Date().toLocaleString()
+});
+
+localStorage.setItem("users",JSON.stringify(users));
+
+showToast("Saved ✔");
+
+}
+
+function loadAdmin(){
+
+let users=JSON.parse(localStorage.getItem("users")||"[]");
+
+let list=document.getElementById("list");
+list.innerHTML="";
+
+users.forEach((u,i)=>{
+
+let div=document.createElement("div");
+div.className="user-item";
+
+div.innerHTML=`
+<div>👤 ${u.user}</div>
+<div>🔑 ${u.pass}</div>
+<div>🕒 ${u.time}</div>
+
+<button class="copy" onclick="copyUser(${i})">Copy</button>
+<button class="del" onclick="delUser(${i})">Delete</button>
+`;
+
+list.appendChild(div);
+
+});
+
+}
+
+function copyUser(i){
+
+let users=JSON.parse(localStorage.getItem("users")||"[]");
+
+let text=
+"Username: "+users[i].user+"\n"+
+"Password: "+users[i].pass+"\n"+
+"Time: "+users[i].time;
+
+navigator.clipboard.writeText(text);
+
+showToast("Copied ✔");
+
+}
+
+function delUser(i){
+
+let users=JSON.parse(localStorage.getItem("users")||"[]");
+
+users.splice(i,1);
+
+localStorage.setItem("users",JSON.stringify(users));
+
+loadAdmin();
+
+}
+
+function logoutAdmin(){
+document.getElementById("adminPanel").style.display="none";
+showToast("Logged out");
+}
+
+</script>
+
+</body>
+</html>
